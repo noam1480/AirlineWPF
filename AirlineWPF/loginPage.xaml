@@ -41,6 +41,10 @@
                             <Trigger Property="IsPressed" Value="True">
                                 <Setter TargetName="Surface" Property="Background" Value="#0C3C6E"/>
                             </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Surface" Property="Background" Value="#657789"/>
+                                <Setter Property="Cursor" Value="Arrow"/>
+                            </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
@@ -111,35 +115,39 @@
                             <TextBlock Text="החשבון שלי" Foreground="#102B46" FontSize="30"
                                        FontWeight="Bold" Margin="0,0,0,18"/>
                             <TabControl Background="Transparent" BorderThickness="0" Padding="0">
-                                <TabItem Header="התחברות">
-                                    <DockPanel Height="310" Margin="0,4,0,0">
-                                        <Button DockPanel.Dock="Bottom" TabIndex="3" Content="התחברות" Style="{StaticResource Action}"/>
+                                <TabItem x:Name="LoginTab" Header="התחברות">
+                                    <DockPanel Height="380" Margin="0,4,0,0">
+                                        <Button x:Name="LoginButton" Click="Login_Click" IsEnabled="False"
+                                                DockPanel.Dock="Bottom" Content="התחברות" Style="{StaticResource Action}"/>
                                         <StackPanel>
                                             <TextBlock x:Name="LoginEmailLabel" Text="כתובת דוא״ל" Style="{StaticResource FieldLabel}"/>
-                                            <TextBox x:Name="LoginEmail" Style="{StaticResource Field}"
+                                            <TextBox x:Name="LoginEmail" TextChanged="CheckLogin" Style="{StaticResource Field}"
                                                      AutomationProperties.LabeledBy="{Binding ElementName=LoginEmailLabel}"/>
                                             <TextBlock x:Name="LoginPasswordLabel" Text="סיסמה" Style="{StaticResource FieldLabel}"/>
-                                            <PasswordBox x:Name="LoginPassword" Style="{StaticResource Field}"
+                                            <PasswordBox x:Name="LoginPassword" PasswordChanged="CheckLogin" Style="{StaticResource Field}"
                                                          AutomationProperties.LabeledBy="{Binding ElementName=LoginPasswordLabel}"/>
+                                            <TextBlock x:Name="LoginMessage" Foreground="#A32127" Margin="0,8,0,0" TextWrapping="Wrap"/>
                                         </StackPanel>
                                     </DockPanel>
                                 </TabItem>
-                                <TabItem Header="הרשמה">
-                                    <DockPanel Height="310" Margin="0,4,0,0">
-                                        <Button DockPanel.Dock="Bottom" TabIndex="3" Content="יצירת חשבון" Style="{StaticResource Action}"/>
+                                <TabItem x:Name="RegisterTab" Header="הרשמה">
+                                    <DockPanel Height="380" Margin="0,4,0,0">
+                                        <Button x:Name="RegisterButton" Click="Register_Click" IsEnabled="False"
+                                                DockPanel.Dock="Bottom" Content="יצירת חשבון" Style="{StaticResource Action}"/>
                                         <StackPanel>
-                                            <TextBlock x:Name="FullNameLabel" Text="שם מלא" Style="{StaticResource FieldLabel}"/>
-                                            <TextBox x:Name="FullName" Style="{StaticResource Field}" FlowDirection="RightToLeft"
-                                                     AutomationProperties.LabeledBy="{Binding ElementName=FullNameLabel}" Text=""/>
+                                            <TextBlock x:Name="FullNameLabel" Text="שם מלא באנגלית" Style="{StaticResource FieldLabel}"/>
+                                            <TextBox x:Name="FullName" TextChanged="CheckRegistration" Style="{StaticResource Field}"
+                                                     AutomationProperties.LabeledBy="{Binding ElementName=FullNameLabel}"/>
                                             <TextBlock x:Name="RegistrationEmailLabel" Text="כתובת דוא״ל" Style="{StaticResource FieldLabel}"/>
-                                            <TextBox x:Name="RegistrationEmail" Style="{StaticResource Field}"
+                                            <TextBox x:Name="RegistrationEmail" TextChanged="CheckRegistration" Style="{StaticResource Field}"
                                                      AutomationProperties.LabeledBy="{Binding ElementName=RegistrationEmailLabel}"/>
                                             <TextBlock x:Name="RegistrationPasswordLabel" Text="סיסמה" Style="{StaticResource FieldLabel}"/>
-                                            <PasswordBox x:Name="RegistrationPassword" Style="{StaticResource Field}"
+                                            <PasswordBox x:Name="RegistrationPassword" PasswordChanged="CheckRegistration" Style="{StaticResource Field}"
                                                          AutomationProperties.LabeledBy="{Binding ElementName=RegistrationPasswordLabel}"/>
                                                 <TextBlock x:Name="ConfirmPasswordLabel" Text="אימות סיסמה" Style="{StaticResource FieldLabel}"/>
-                                                <PasswordBox x:Name="ConfirmPassword" Style="{StaticResource Field}"
+                                                <PasswordBox x:Name="ConfirmPassword" PasswordChanged="CheckRegistration" Style="{StaticResource Field}"
                                                          AutomationProperties.LabeledBy="{Binding ElementName=ConfirmPasswordLabel}"/>
+                                            <TextBlock x:Name="RegisterMessage" Foreground="#A32127" Margin="0,8,0,0" TextWrapping="Wrap"/>
                                         </StackPanel>
                                     </DockPanel>
                                 </TabItem>

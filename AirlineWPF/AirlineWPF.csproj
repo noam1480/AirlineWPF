@@ -10,6 +10,7 @@
 
   <ItemGroup>
     <Resource Include="Assets/FlightHero.png" />
+    <ProjectReference Include="..\..\Noam-project\ViewModel\ViewModel.csproj" />
   </ItemGroup>
 
 </Project>
