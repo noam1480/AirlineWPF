@@ -27,7 +27,7 @@ namespace AirlineWPF
             LoginMessage.Foreground = System.Windows.Media.Brushes.DarkRed;
             bool emailValid = ValidEmail(LoginEmail.Text.Trim());
             LoginMessage.Text = emailValid ? "" : "יש להזין כתובת דוא״ל תקינה.";
-            LoginButton.IsEnabled = emailValid && LoginPassword.Password.Length > 0;
+            LoginButton.IsEnabled = emailValid && LoginPassword.Password.Length > 7;
         }
 
         private void CheckRegistration(object sender, RoutedEventArgs e)
@@ -118,10 +118,11 @@ namespace AirlineWPF
                 LoginPassword.Clear();
                 LoginMessage.Foreground = System.Windows.Media.Brushes.DarkGreen;
                 LoginMessage.Text = "התחברת בהצלחה, " + user.Name;
+
             }
             catch (Exception)
             {
-                LoginMessage.Text = "לא ניתן לבדוק את החשבון כרגע. נסו שוב.";
+                LoginMessage.Text = "לא ניתן להתחבר לחשבון כרגע. נסו שוב.";
             }
         }
 
